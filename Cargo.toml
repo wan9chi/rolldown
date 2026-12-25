@@ -375,10 +375,7 @@ opt-level = "z"
 [profile.release.package.napi]
 opt-level = "z"
 
-[profile.release.package."num-bigint@0.4.8"]
-opt-level = "z"
-
-[profile.release.package."num-bigint@0.5.1"]
+[profile.release.package.num-bigint]
 opt-level = "z"
 
 [profile.release.package.oxc_diagnostics]
