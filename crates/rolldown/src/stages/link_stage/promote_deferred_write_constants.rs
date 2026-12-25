@@ -39,6 +39,7 @@ impl LinkStage<'_> {
   /// references that later passes add. In debug builds, `assert_promoted_writers_excluded` checks
   /// this after tree shaking.
   #[tracing::instrument(level = "debug", skip_all)]
+  #[optimize(size)]
   pub(super) fn promote_deferred_write_constants(&mut self) {
     if !self.options.optimization.is_inline_const_enabled()
       || self.options.treeshake.is_none()

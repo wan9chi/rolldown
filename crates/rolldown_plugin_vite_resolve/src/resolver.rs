@@ -277,6 +277,7 @@ pub struct Resolver {
 }
 
 impl Resolver {
+  #[optimize(size)]
   fn new(
     base_resolver: &oxc_resolver::Resolver,
     base_options: &BaseOptions,

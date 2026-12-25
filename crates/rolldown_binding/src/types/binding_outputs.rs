@@ -80,6 +80,7 @@ impl JsChangedOutputs {
     self.deleted.iter().chain(renamed).map(String::as_str)
   }
 
+  #[optimize(size)]
   pub fn apply_changes(
     &mut self,
     outputs: &mut Vec<rolldown_common::Output>,

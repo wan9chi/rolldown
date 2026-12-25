@@ -57,6 +57,7 @@ impl GenerateStage<'_> {
   }
 
   /// Resolves the references of `modules` as printed by `file`.
+  #[optimize(size)]
   async fn resolve_file_urls_in(
     &self,
     file: ChunkIdx,

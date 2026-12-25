@@ -128,6 +128,7 @@ impl<'a> ReducedChunkGraph<'a> {
   /// or, while every cycle passes through a manual group chunk, if the moves close no new cycle.
   /// Otherwise, it keeps every atom where it was and returns false. Atoms that depend on each other
   /// can close a cycle when they move one by one and stay acyclic when they move together.
+  #[optimize(size)]
   pub(super) fn try_move_atoms(&mut self, atom_idxs: &[usize], bits: &BitSet) -> bool {
     let from_nodes: SmallVec<[usize; 1]> =
       atom_idxs.iter().map(|&atom_idx| self.node_by_atom[atom_idx]).collect();
@@ -407,6 +408,7 @@ impl<'a> ReducedChunkGraph<'a> {
   /// The strongly connected components with more than one node. This is Kosaraju's algorithm: a
   /// post-order over the dependencies, then a search over the dependents from each node in reverse
   /// post-order. Each such search collects one component.
+  #[optimize(size)]
   pub(super) fn cyclic_components(&self) -> Vec<Vec<usize>> {
     let node_count = self.atom_count_by_node.len();
     let mut visited = vec![false; node_count];

@@ -37,6 +37,7 @@ impl PluginDriverFactory {
   }
 
   #[expect(clippy::too_many_arguments)]
+  #[optimize(size)]
   pub fn create_plugin_driver(
     &self,
     file_emitter: &SharedFileEmitter,

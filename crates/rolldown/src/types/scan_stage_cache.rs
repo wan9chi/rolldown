@@ -312,6 +312,7 @@ impl ScanStageCache {
       || id.match_indices(['?', '#']).any(|(cut, _)| self.deleted_paths.contains(&id[..cut]))
   }
 
+  #[optimize(size)]
   pub fn merge(
     &mut self,
     mut scan_stage_output: ScanStageOutput,

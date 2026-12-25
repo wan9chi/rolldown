@@ -136,6 +136,7 @@ pub struct JsOutputChunk {
   pub dynamic_imports: Option<Vec<String>>,
 }
 
+#[optimize(size)]
 pub fn update_output_chunk(
   chunk: &mut Arc<rolldown_common::OutputChunk>,
   js_chunk: JsOutputChunk,

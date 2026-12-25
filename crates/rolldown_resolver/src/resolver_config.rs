@@ -17,6 +17,7 @@ pub struct ResolverConfig {
 
 impl ResolverConfig {
   /// Builds resolver configurations from user options.
+  #[optimize(size)]
   pub fn build(
     cwd: &Path,
     platform: Platform,

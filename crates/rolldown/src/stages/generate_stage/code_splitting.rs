@@ -318,6 +318,7 @@ impl GenerateStage<'_> {
   /// stays inside the chunk that declares its members, so every chunk keeps rendering its own
   /// `import ... from 'ext'` statement and cross-chunk references keep flowing through the
   /// regular cross-chunk import/export machinery (the constraint behind #3405).
+  #[optimize(size)]
   fn merge_external_import_symbols(
     &mut self,
     chunk_graph: &ChunkGraph,
@@ -949,6 +950,7 @@ impl GenerateStage<'_> {
   /// `ChunkGraph::entry_level_star_records`. Then it re-propagates `has_dynamic_exports` for the
   /// modules whose entry-level star records changed.
   /// See internal-docs/external-star-exports/implementation.md.
+  #[optimize(size)]
   pub(super) fn find_entry_level_external_module(&mut self, chunk_graph: &mut ChunkGraph) {
     let previous_records = std::mem::take(&mut chunk_graph.entry_level_star_records);
     chunk_graph.entry_level_star_records_needing_chunk_import.clear();
@@ -1316,6 +1318,7 @@ impl GenerateStage<'_> {
       && matches!(self.link_output.metas[entry].wrap_kind(), WrapKind::Cjs)
   }
 
+  #[optimize(size)]
   fn init_entry_point(
     &self,
     chunk_graph: &mut ChunkGraph,

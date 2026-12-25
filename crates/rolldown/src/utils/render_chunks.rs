@@ -22,6 +22,7 @@ use crate::{
 /// Without `renderBundle` hooks, a chunk starts minifying on the rayon pool as soon as its own
 /// `renderChunk` hooks return, overlapping the hooks of the other chunks. The results are taken
 /// only after every chunk's hooks return, so hook errors take precedence over minification errors.
+#[optimize(size)]
 pub async fn render_chunks(
   plugin_driver: &SharedPluginDriver,
   assets: &mut IndexInstantiatedChunks,

@@ -333,6 +333,7 @@ impl_cache_hash_for_unit_enum!(WasmSourcePhase { Preserve, DefaultImport, Fetch,
 // --- Top level
 
 impl CacheHash for NormalizedBundlerOptions {
+  #[optimize(size)]
   fn cache_hash(&self, h: &mut Xxh3) {
     let Self {
       input,
@@ -961,6 +962,7 @@ impl CacheHash for WatcherFileWatcherOptions {
 // --- Experimental
 
 impl CacheHash for ExperimentalOptions {
+  #[optimize(size)]
   fn cache_hash(&self, h: &mut Xxh3) {
     let Self {
       vite_mode,

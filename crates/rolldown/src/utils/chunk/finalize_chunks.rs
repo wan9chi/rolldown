@@ -267,6 +267,7 @@ pub async fn finalize_assets(
   Ok(assets)
 }
 
+#[optimize(size)]
 fn hash_sourcemap_comment(
   hasher: &mut Xxh3,
   chunk: &InstantiatedChunk,
@@ -339,6 +340,7 @@ fn hash_sourcemap_comment(
   Ok(())
 }
 
+#[optimize(size)]
 fn finalize_sourcemaps(
   assets: &mut AssetVec,
   index_sourcemap_hash_placeholders: &IndexVec<InsChunkIdx, Option<Vec<String>>>,
@@ -551,6 +553,7 @@ fn visit_transitive_dependencies(
 /// to write on case-insensitive filesystems (macOS HFS+, Windows NTFS).
 ///
 /// Mirrors Rollup's `generateFinalHashes` rehash loop.
+#[optimize(size)]
 fn deconflict_filenames(
   index_instantiated_chunks: &IndexInstantiatedChunks,
   index_final_hashes: &mut IndexVec<InsChunkIdx, (String, u128)>,

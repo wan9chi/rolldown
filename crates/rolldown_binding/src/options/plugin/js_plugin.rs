@@ -481,6 +481,7 @@ impl Plugin for JsPlugin {
     self.render_chunk_meta.as_ref().map(Into::into)
   }
 
+  #[optimize(size)]
   async fn render_bundle(
     &self,
     ctx: &rolldown_plugin::PluginContext,
@@ -612,6 +613,7 @@ impl Plugin for JsPlugin {
     self.render_error_meta.as_ref().map(Into::into)
   }
 
+  #[optimize(size)]
   async fn generate_bundle(
     &self,
     ctx: &rolldown_plugin::PluginContext,
@@ -643,6 +645,7 @@ impl Plugin for JsPlugin {
     self.generate_bundle_meta.as_ref().map(Into::into)
   }
 
+  #[optimize(size)]
   async fn write_bundle(
     &self,
     ctx: &rolldown_plugin::PluginContext,

@@ -161,6 +161,7 @@ impl RootOrderWalk<'_, '_> {
   /// statement's intra-chunk imports and checks candidate statements after them so unfinished
   /// ancestors constrain descendants only for statements `<=` the active import statement. Skips
   /// subgraphs outside `tracked_ancestors` and stops once `remaining_cands` reaches zero.
+  #[optimize(size)]
   fn visit(&mut self, cur: ModuleIdx) {
     if self.remaining_cands == 0
       || !self.tracked_ancestors.contains(&cur)
@@ -442,6 +443,7 @@ impl GenerateStage<'_> {
   /// members of its group in chunk order, even when every eager importer needs it *after* them.
   /// In that case leave the init with the importer. Loading the group from another entry then
   /// only runs its eager members. See internal-docs/import-defer/implementation.md.
+  #[optimize(size)]
   fn plan_grouped_run_at_load(
     &mut self,
     chunk_graph: &mut ChunkGraph,
@@ -571,6 +573,7 @@ impl GenerateStage<'_> {
 
   /// The new common chunks inherit the entry bits of the old chunk. Keep runtime helpers that
   /// its remaining modules need, including `ExportAll` for eliminated facades.
+  #[optimize(size)]
   pub(super) fn move_host_modules(
     &self,
     chunk_graph: &mut ChunkGraph,
@@ -725,6 +728,7 @@ impl GenerateStage<'_> {
 
   /// Whether the moved modules of `modules_after_deferred_modules` can leave the host and keep the
   /// load of each part.
+  #[optimize(size)]
   fn host_can_move(
     &self,
     chunk_graph: &ChunkGraph,
@@ -971,6 +975,7 @@ impl GenerateStage<'_> {
   /// - the moved modules that the walk visits lead to all moved modules;
   /// - in a common chunk, the walk visits each module that stays. Else the chunk sorts its imports
   ///   by execution order only.
+  #[optimize(size)]
   fn split_keeps_import_order(
     &self,
     chunk_graph: &ChunkGraph,
@@ -1058,6 +1063,7 @@ impl GenerateStage<'_> {
   /// earlier init chunks there. An init chunk is a common chunk with no modules, so the naming,
   /// the plugin hooks, the hashes and the minifier handle it as any other chunk. It is last in
   /// `sorted_chunk_idx_vec`, so the other chunks keep their names.
+  #[optimize(size)]
   fn add_lazy_host_init_chunks(&self, chunk_graph: &mut ChunkGraph, order_state: &OrderWrapState) {
     let symbol_db = &self.link_output.symbol_db;
     let mut importers = chunk_graph
@@ -1622,6 +1628,7 @@ impl LazyHostInitPlanner<'_> {
   /// chunk. Thus an init at or after that import would run the other module first in the opposite
   /// order, and the chunk does not add it: the call stays in the body.
   /// See internal-docs/import-defer/implementation.md ("Declined inits").
+  #[optimize(size)]
   fn add_declined_inits(
     &self,
     chunk_idx: ChunkIdx,

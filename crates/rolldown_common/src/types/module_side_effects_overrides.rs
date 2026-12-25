@@ -226,6 +226,7 @@ impl ModuleSideEffectsOverrides {
 
   /// `info` with a written value and a known option function result applied. It copies `info`
   /// only when one of them changes it.
+  #[optimize(size)]
   pub fn apply_to_info(&self, info: Arc<ModuleInfo>) -> Arc<ModuleInfo> {
     let Some(side_effects) = info.side_effects else {
       return info;

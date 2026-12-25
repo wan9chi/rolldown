@@ -107,6 +107,7 @@ impl PersistentScanCache {
 
   /// Starts the cache for one scan. Only a full scan reads saved results. An incremental scan
   /// reuses the scan results in memory, which is faster, and only saves new results.
+  #[optimize(size)]
   pub async fn start_scan<Fs: FileSystem + Clone + 'static>(
     self: &Arc<Self>,
     fs: &Fs,
@@ -175,6 +176,7 @@ impl PersistentScanCache {
   }
 
   /// Waits for the write that `start_flush` started, and prints a warning if it failed.
+  #[optimize(size)]
   pub async fn wait_for_flush(&self, options: &SharedNormalizedBundlerOptions) {
     let Some(handle) = self.pending_flush.lock().ok().and_then(|mut slot| slot.take()) else {
       return;
@@ -449,6 +451,7 @@ impl ScanCacheSession {
 
   /// Queues a saved result for `finish`. `module_file` is the module file when a `load` hook gave
   /// the code.
+  #[optimize(size)]
   pub fn save(
     &self,
     module_id: &ArcStr,
@@ -485,6 +488,7 @@ impl ScanCacheSession {
   /// task has ended is stricter
   /// than checking at each save, and it checks each file once. See
   /// `internal-docs/persistent-cache/implementation.md`.
+  #[optimize(size)]
   pub async fn finish<Fs: FileSystem + Clone + 'static>(&self, fs: &Fs) {
     let pending = self.pending_saves.lock().map(|mut pending| std::mem::take(&mut *pending));
     let pending = pending.unwrap_or_default();
@@ -533,6 +537,7 @@ impl ScanCacheSession {
   /// Stats each checked file of `pending` once, off the async runtime. Gets the state of each file
   /// that a module task registered with a stat: from `file_states` when the scan read the file
   /// after that stat, or else by a read here. The reads run in parallel.
+  #[optimize(size)]
   async fn check_files<Fs: FileSystem + Clone + 'static>(
     &self,
     fs: &Fs,
@@ -625,6 +630,7 @@ impl ScanCacheSession {
   /// already read the file, or else a new stat. A stat costs much less than a read, so a
   /// JavaScript plugin that registers many files does not wait for reads.
   /// See `internal-docs/persistent-cache/implementation.md`.
+  #[optimize(size)]
   pub fn register_dependency<Fs: FileSystem>(&self, fs: &Fs, module_id: &ArcStr, path: &str) {
     if !self.enabled || self.cache.assumed_unchanged(path) {
       return;

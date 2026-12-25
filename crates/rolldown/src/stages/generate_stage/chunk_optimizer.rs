@@ -1954,6 +1954,7 @@ impl GenerateStage<'_> {
   /// in `compute_cross_chunk_links` checks the final layout in the test suite. The strict path
   /// models the chunk `exec_order` in its order analysis, so it needs no check.
   /// See internal-docs/code-splitting/implementation.md#runtime-module-placement.
+  #[optimize(size)]
   fn runtime_host_keeps_evaluation_order(
     &self,
     chunk_graph: &ChunkGraph,

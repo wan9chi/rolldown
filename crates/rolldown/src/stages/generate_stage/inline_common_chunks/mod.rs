@@ -197,6 +197,7 @@ impl InlineCommonChunksState {
   /// Every bridge binding declared in `file`, the file's own and its factories', each with the
   /// export names its record binds to a symbol in `wrapper_refs` (canonical). Empty for a chunk
   /// that reads no record.
+  #[optimize(size)]
   pub fn bridge_callees(
     &self,
     file: ChunkIdx,

@@ -325,6 +325,7 @@ impl<Fs: FileSystem + Clone + 'static> ScanStage<Fs> {
 /// A deleted module is not fetched either, as in an HMR update. Its importers are fetched in its
 /// place, so one that still imports the deleted file reports the missing file, also when a
 /// `hotUpdate` hook kept the HMR stage from fetching them.
+#[optimize(size)]
 fn changed_resolved_ids(changed_ids: &[ArcStr], cache: &mut ScanStageCache) -> Vec<ResolvedId> {
   let Some(snapshot) = cache.snapshot() else {
     return Vec::new();

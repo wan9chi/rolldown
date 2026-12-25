@@ -1037,6 +1037,7 @@ impl LinkStage<'_> {
     }
   }
 
+  #[optimize(size)]
   fn register_shimmed_exports(&mut self) {
     let mut has_shims = false;
     for meta in &mut self.metas {
@@ -3007,6 +3008,7 @@ fn has_skipped_star_export(
   })
 }
 
+#[optimize(size)]
 fn shim_missing_export(
   module: &NormalModule,
   exported_name: &CompactStr,

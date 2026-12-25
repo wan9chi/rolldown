@@ -39,6 +39,7 @@ struct LazyModuleInfo {
 
 impl LinkStage<'_> {
   #[tracing::instrument(level = "debug", skip_all)]
+  #[optimize(size)]
   pub(super) fn generate_lazy_export(&mut self) {
     let lazy_modules = append_only_vec::AppendOnlyVec::new();
     self

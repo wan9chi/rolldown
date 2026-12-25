@@ -125,6 +125,7 @@ pub fn enhanced_transform_sync(
 }
 
 #[napi]
+#[optimize(size)]
 pub fn resolve_tsconfig(
   filename: String,
   cache: Option<&TsconfigCache>,
@@ -203,6 +204,7 @@ pub struct BindingCompilerOptions {
 }
 
 impl From<CompilerOptions> for BindingCompilerOptions {
+  #[optimize(size)]
   fn from(options: CompilerOptions) -> Self {
     Self {
       base_url: options.base_url.map(|p| p.to_string_lossy().to_string()),

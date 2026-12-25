@@ -337,6 +337,86 @@ lto = "fat"
 opt-level = 3
 strip = "symbols" # Set to `false` for debug information
 
+# Crates that do almost no work while a build runs. `opt-level = "z"` is `#[optimize(size)]` for a whole crate.
+# Do not add `rolldown_binding`. See internal-docs/binary-size/design.md.
+[profile.release.package.rolldown_dev]
+opt-level = "z"
+
+[profile.release.package.rolldown_devtools]
+opt-level = "z"
+
+[profile.release.package.rolldown_devtools_metrics]
+opt-level = "z"
+
+[profile.release.package.rolldown_error]
+opt-level = "z"
+
+[profile.release.package.rolldown_fs_watcher]
+opt-level = "z"
+
+[profile.release.package.rolldown_plugin_bundle_analyzer]
+opt-level = "z"
+
+[profile.release.package.rolldown_plugin_chunk_import_map]
+opt-level = "z"
+
+[profile.release.package.rolldown_plugin_vite_manifest]
+opt-level = "z"
+
+[profile.release.package.rolldown_plugin_vite_reporter]
+opt-level = "z"
+
+[profile.release.package.rolldown_watcher]
+opt-level = "z"
+
+[profile.release.package.idna]
+opt-level = "z"
+
+[profile.release.package.napi]
+opt-level = "z"
+
+[profile.release.package.num-bigint]
+opt-level = "z"
+
+[profile.release.package.oxc_diagnostics]
+opt-level = "z"
+
+[profile.release.package.oxc_minify_napi]
+opt-level = "z"
+
+[profile.release.package.oxc_napi]
+opt-level = "z"
+
+[profile.release.package.oxc_resolver_napi]
+opt-level = "z"
+
+[profile.release.package.oxc_transform_napi]
+opt-level = "z"
+
+[profile.release.package.regex-syntax]
+opt-level = "z"
+
+[profile.release.package.rolldown-ariadne]
+opt-level = "z"
+
+[profile.release.package.rolldown-notify]
+opt-level = "z"
+
+[profile.release.package.rolldown-notify-debouncer-full]
+opt-level = "z"
+
+[profile.release.package.rolldown-notify-napi]
+opt-level = "z"
+
+[profile.release.package.textwrap]
+opt-level = "z"
+
+[profile.release.package.tracing-subscriber]
+opt-level = "z"
+
+[profile.release.package.url]
+opt-level = "z"
+
 [profile.release-debug]
 debug = true
 inherits = "release"

@@ -524,6 +524,7 @@ impl LinkStage<'_> {
   /// Returns each module with no record and its nearest dominator with a record
   /// (`reference_tracked_dominators`).
   /// See internal-docs/import-defer/design.md.
+  #[optimize(size)]
   fn track_import_defer_modules(
     &mut self,
     closure: &IndexBitSet<ModuleIdx>,
@@ -993,6 +994,7 @@ impl LinkStage<'_> {
   /// eager re-exports and that forward to several surviving ESM wrappers. Sharing one hoisted
   /// eager initializer per barrel turns `N * M` forwarded leaf calls into `N + M` while keeping
   /// the readiness lookup (`deps_*`) completely independent.
+  #[optimize(size)]
   fn shared_deferred_eager_inits(&self) -> Vec<(ModuleIdx, Vec<ModuleIdx>)> {
     // Same threshold as `shared_deferred_lists`: sharing `n` requesters of `m` targets saves
     // `(n - 1) * (m - 1)` init calls at the cost of one hoisted `__esmState` helper.
@@ -1286,6 +1288,7 @@ impl LinkStage<'_> {
   /// walk must enter its surviving dependencies. A shared lookup represents that walk without
   /// restoring an eager initializer or a completion state for the removed module.
   /// See internal-docs/import-defer/design.md ("Cycles").
+  #[optimize(size)]
   pub(super) fn contract_tracked_dependencies(&mut self) {
     let shared_eager_inits = self.shared_deferred_eager_inits();
     let mut shared_lists = self.shared_deferred_lists();
@@ -1618,6 +1621,7 @@ impl TargetSet {
 /// Also returns the dominator tree, with `sentinel` as the virtual root.
 ///
 /// See internal-docs/import-defer/design.md ("Cycles").
+#[optimize(size)]
 fn independently_entered_modules(
   graph: &DiGraphMap<ModuleIdx, ()>,
   targets: &[ModuleIdx],

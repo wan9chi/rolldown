@@ -63,6 +63,7 @@ fn normalize_generated_code_option(
   Ok(GeneratedCodeOptions { symbols: value.symbols.unwrap_or(v.symbols) })
 }
 
+#[optimize(size)]
 fn normalize_addon_option(
   addon_option: Option<crate::options::AddonOutputOption>,
   name: &'static str,
@@ -88,6 +89,7 @@ fn normalize_addon_option(
   })
 }
 
+#[optimize(size)]
 fn normalize_chunk_file_names_option(
   option: Option<ChunkFileNamesOutputOption>,
   name: &'static str,
@@ -139,6 +141,7 @@ fn normalize_sanitize_filename(
     .transpose()
 }
 
+#[optimize(size)]
 fn normalize_asset_file_names_option(
   option: Option<AssetFileNamesOutputOption>,
   callbacks: &JsCallbackRelease,
@@ -253,6 +256,7 @@ fn napi_compress_options_to_raw_compress_options(
   })
 }
 
+#[optimize(size)]
 fn normalize_external_option(
   external: Option<
     Either<
@@ -302,6 +306,7 @@ fn normalize_plugin_timings_option(
   })
 }
 
+#[optimize(size)]
 fn normalize_sourcemap_ignore_list_option(
   sourcemap_ignore_list: Option<SourcemapIgnoreListOutputOption>,
   callbacks: &JsCallbackRelease,
@@ -329,6 +334,7 @@ fn normalize_sourcemap_ignore_list_option(
   })
 }
 
+#[optimize(size)]
 fn normalize_sourcemap_path_transform_option(
   sourcemap_path_transform: Option<UntrackedJsCallback<FnArgs<(Vec<String>, String)>, Vec<String>>>,
   callbacks: &JsCallbackRelease,
@@ -365,6 +371,7 @@ fn normalize_invalidate_js_side_cache_option(
   })
 }
 
+#[optimize(size)]
 fn normalize_reset_js_module_options_option(
   reset_js_module_options: Option<UntrackedJsCallback<FnArgs<(Option<Vec<String>>,)>, ()>>,
   callbacks: &JsCallbackRelease,
@@ -384,6 +391,7 @@ fn normalize_reset_js_module_options_option(
   })
 }
 
+#[optimize(size)]
 fn normalize_create_js_module_options_option(
   create_js_module_options: Option<
     UntrackedJsCallback<FnArgs<(String, Option<u32>, Option<String>, Option<String>)>, ()>,
@@ -405,6 +413,7 @@ fn normalize_create_js_module_options_option(
   })
 }
 
+#[optimize(size)]
 fn normalize_on_log_option(
   on_log: BindingOnLog,
   callbacks: &JsCallbackRelease,
@@ -421,6 +430,7 @@ fn normalize_on_log_option(
 
 /// One `test`-shaped matcher: a string or `RegExp` becomes a regex; a function is the batched
 /// shim the JS side wrapped around the user's per-id predicate.
+#[optimize(size)]
 fn normalize_match_group_test(
   test: BindingMatchGroupTest,
   regex_label: &str,
@@ -448,6 +458,7 @@ fn normalize_match_group_test(
   }
 }
 
+#[optimize(size)]
 fn normalize_code_splitting(
   manual_code_splitting: Option<BindingManualCodeSplittingOptions>,
   inline_dynamic_imports: Option<bool>,
@@ -571,6 +582,7 @@ pub struct NormalizedBindingOptions {
 }
 
 #[expect(clippy::too_many_lines)]
+#[optimize(size)]
 pub fn normalize_binding_options(
   input_options: crate::options::BindingInputOptions,
   output_options: crate::options::BindingOutputOptions,

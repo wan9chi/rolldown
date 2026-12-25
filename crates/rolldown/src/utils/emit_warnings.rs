@@ -96,6 +96,7 @@ pub enum HmrScanWarningsOutcome {
 /// line index is built once rather than per warning (#9748), and dispatches sequentially so a
 /// handler that throws to abort the build stops at the first failure without invoking later
 /// handlers.
+#[optimize(size)]
 pub async fn emit_warnings(
   warnings: &[BuildDiagnostic],
   options: &NormalizedBundlerOptions,

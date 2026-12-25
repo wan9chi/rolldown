@@ -26,6 +26,7 @@ use crate::{
 /// fallback can split chunks to let the native loader start independent dependencies.
 ///
 /// Returns the `assign_to_import` errors of a build that lowers the deferred imports.
+#[optimize(size)]
 pub fn apply_import_defer_support(
   output: &mut NormalizedScanStageOutput,
   options: &NormalizedBundlerOptions,

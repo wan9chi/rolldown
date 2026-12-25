@@ -149,6 +149,7 @@ pub struct ViteResolvePlugin {
 }
 
 impl ViteResolvePlugin {
+  #[optimize(size)]
   pub fn new(options: ViteResolveOptions) -> Self {
     let base_options = resolver::BaseOptions {
       main_fields: &options.resolve_options.main_fields,

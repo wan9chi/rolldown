@@ -129,6 +129,7 @@ struct RejectedMove {
 }
 
 impl GenerateStage<'_> {
+  #[optimize(size)]
   pub(super) fn optimize_dynamic_entry_bits(
     &mut self,
     index_splitting_info: &mut IndexSplittingInfo,
@@ -326,6 +327,7 @@ impl GenerateStage<'_> {
   /// moves the rejected atoms with equal reduced bits together, then one by one, until a round
   /// moves nothing, and `rejected_moves` keeps the moves that are still rejected.
   /// See internal-docs/code-splitting/implementation.md#dynamic-already-loaded-analysis.
+  #[optimize(size)]
   fn retry_rejected_moves(
     atoms: &mut [ChunkAtom],
     reduced_chunk_graph: &mut ReducedChunkGraph<'_>,
@@ -695,6 +697,7 @@ impl GenerateStage<'_> {
 
   /// The other atoms that load each atom through an import that tree shaking keeps. An `import()`
   /// of an entry module runs that entry, so it does not split the entry's chunk and is left out.
+  #[optimize(size)]
   fn live_importer_atoms(
     &self,
     atoms: &[ChunkAtom],
@@ -1385,6 +1388,7 @@ impl GenerateStage<'_> {
   /// be planned on the bits it gives, and writes those bits. With groups, the fold retries no move,
   /// so one pass in module order gives the same moves. `optimize_dynamic_entry_bits` then folds
   /// against the planned group chunks, starting from what this computed.
+  #[optimize(size)]
   pub(super) fn fold_without_groups(
     &self,
     index_splitting_info: &mut IndexSplittingInfo,
