@@ -59,6 +59,7 @@ pub struct Bundle<Fs: FileSystem + Clone + 'static = OsFileSystem> {
 impl<Fs: FileSystem + Clone + 'static> Bundle<Fs> {
   #[tracing::instrument(level = "debug", skip_all, parent = &self.bundle_span)]
   /// This method intentionally get the ownership of `self` to show that the method cannot be called multiple times.
+  #[optimize(size)]
   pub async fn write(mut self) -> BuildResult<BundleOutput> {
     let start = self.plugin_driver.build_timings.start();
     let result = async {
@@ -483,6 +484,7 @@ impl<Fs: FileSystem + Clone + 'static> Bundle<Fs> {
     self.finish_output_stage(result).await
   }
 
+  #[optimize(size)]
   async fn finish_output_stage(
     &mut self,
     result: BuildResult<BundleOutput>,

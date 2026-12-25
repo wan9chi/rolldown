@@ -167,6 +167,7 @@ impl GenerateStage<'_> {
   /// the unused-runtime sweep are done, liveness is sealed, and nothing after this moves a module
   /// between chunks. Returns whether any record was selected; the caller then derives the links
   /// again so the registry demand registered here reaches the runtime chunk's imports and exports.
+  #[optimize(size)]
   pub(in crate::stages::generate_stage) fn select_inline_common_chunks(
     &mut self,
     chunk_graph: &mut ChunkGraph,

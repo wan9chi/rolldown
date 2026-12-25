@@ -34,6 +34,7 @@ impl GenerateStage<'_> {
   /// bridges) so a carrier can print them. A file that reads or carries records drops its imports
   /// of them, takes over the imports of every record it carries, and imports the runtime chunk
   /// first.
+  #[optimize(size)]
   pub(in crate::stages::generate_stage) fn apply_inline_common_chunks_links(
     &self,
     chunk_graph: &mut ChunkGraph,

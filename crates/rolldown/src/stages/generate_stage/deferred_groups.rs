@@ -277,6 +277,7 @@ impl GenerateStage<'_> {
   /// A `require()` of an ESM module can be in a hoisted function at the top level, so it does not
   /// qualify. Any other caller (a deferred import, a dynamic `import()`, another chunk, eager code)
   /// keeps the declaration at the top level.
+  #[optimize(size)]
   fn commonjs_modules_of_groups(
     &self,
     chunk_graph: &ChunkGraph,
@@ -386,6 +387,7 @@ impl GenerateStage<'_> {
 
   /// The modules that must keep their own wrapper (`init_*` or `require_*`), because a place
   /// other than a body of a module in the same chunk can call it, or because a chunk exports it.
+  #[optimize(size)]
   fn modules_that_keep_wrapper(&self, chunk_graph: &ChunkGraph) -> FxHashSet<ModuleIdx> {
     let module_table = &self.link_output.module_table;
     let metas = &self.link_output.metas;

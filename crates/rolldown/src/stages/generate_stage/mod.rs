@@ -628,6 +628,7 @@ impl<'a> GenerateStage<'a> {
     Ok((index_chunk_id_to_representative_name, record_ids))
   }
 
+  #[optimize(size)]
   fn deconflict_template_filenames(&self, chunk_graph: &mut ChunkGraph, output_dir: &Path) {
     use rolldown_common::{PreliminaryFilename, SourceMapType};
     use rolldown_std_utils::PathExt as _;
@@ -705,6 +706,7 @@ impl<'a> GenerateStage<'a> {
     }
   }
 
+  #[optimize(size)]
   fn compute_chunk_output_exports(
     &self,
     chunk_graph: &mut ChunkGraph,

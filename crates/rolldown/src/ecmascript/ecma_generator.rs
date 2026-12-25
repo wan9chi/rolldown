@@ -214,6 +214,7 @@ impl<'a> EcmaGenerator<'a> {
     }
   }
 
+  #[optimize(size)]
   pub(crate) async fn addons(&mut self) -> Result<ChunkAddons<'a>> {
     let ctx = &self.ctx;
     let hashbang = ctx.chunk.user_defined_entry_module(&ctx.link_output.module_table).and_then(

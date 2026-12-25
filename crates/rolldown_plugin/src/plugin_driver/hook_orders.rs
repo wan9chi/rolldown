@@ -35,6 +35,7 @@ pub struct PluginHookOrders {
 }
 
 impl PluginHookOrders {
+  #[optimize(size)]
   pub fn new(
     index_plugins: &IndexPluginable,
     plugin_usage_vec: &IndexVec<PluginIdx, HookUsage>,
@@ -188,6 +189,7 @@ impl PluginHookOrders {
   }
 
   #[inline(never)]
+  #[optimize(size)]
   fn sort_plugins_by_hook_meta(
     index_plugins: &IndexPluginable,
     plugin_usage_vec: &IndexVec<PluginIdx, HookUsage>,

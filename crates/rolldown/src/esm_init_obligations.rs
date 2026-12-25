@@ -652,6 +652,7 @@ fn export_has_consumer_local_init(
   })
 }
 
+#[optimize(size)]
 fn sort_consumer_local_targets(
   ctx: &WrappedEsmInitTargetContext<'_>,
   forwarder_idx: ModuleIdx,

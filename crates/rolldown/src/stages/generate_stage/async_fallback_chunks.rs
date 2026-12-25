@@ -16,6 +16,7 @@ struct AsyncConsumerLayers {
 impl GenerateStage<'_> {
   /// An eager fallback relies on native ESM to start independent requests before awaiting
   /// any of them. See internal-docs/import-defer/implementation.md.
+  #[optimize(size)]
   pub(super) fn split_async_fallback_chunks(&self, graph: &mut ChunkGraph) {
     let link = &self.link_output;
     if link.async_fallback_importers.is_empty() {

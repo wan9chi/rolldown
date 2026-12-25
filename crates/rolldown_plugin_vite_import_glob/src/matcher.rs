@@ -25,6 +25,7 @@ pub struct GlobMatcher {
 }
 
 impl GlobMatcher {
+  #[optimize(size)]
   pub fn new(patterns: &[String], options: &WalkOptions) -> Result<Self, GlobError> {
     let compile = CompileOptions::default().case_insensitive(options.case_insensitive);
     // The walk reads an `ignore` pattern that ends in `/` as every file below the folder.

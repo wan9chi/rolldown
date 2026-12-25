@@ -324,6 +324,7 @@ impl GroupPlanner<'_> {
   /// Post-process entries_aware groups: split each group's modules by bitset pattern,
   /// optionally merge small subgroups, then push finalized subgroups into module_groups.
   #[expect(clippy::cast_precision_loss)]
+  #[optimize(size)]
   fn process_entries_aware_groups(
     &self,
     entries_aware_groups: Vec<ModuleGroup>,

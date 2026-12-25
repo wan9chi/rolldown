@@ -207,6 +207,7 @@ fn render_entry_reexported_wrapper_init_calls(
 }
 
 #[expect(clippy::too_many_lines)] // Dispatches over every output format and export mode inline.
+#[optimize(size)]
 pub fn render_chunk_exports(
   ctx: &GenerateContext<'_>,
   export_mode: Option<&OutputExports>,

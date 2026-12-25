@@ -107,6 +107,7 @@ pub struct FileEmitter {
 }
 
 impl FileEmitter {
+  #[optimize(size)]
   pub fn new(options: Arc<NormalizedBundlerOptions>) -> Self {
     Self {
       tx: Arc::new(Mutex::new(None)),
@@ -133,6 +134,7 @@ impl FileEmitter {
     }
   }
 
+  #[optimize(size)]
   pub fn emit_chunk(&self, chunk: Arc<EmittedChunk>) -> anyhow::Result<ArcStr> {
     // Must stay synchronous: making this async would force the napi binding back
     // onto `block_on`, pinning the JS thread while `send().await` waits on channel
@@ -281,6 +283,7 @@ impl FileEmitter {
     Ok(reference_id)
   }
 
+  #[optimize(size)]
   pub fn get_file_name(&self, reference_id: &str) -> anyhow::Result<ArcStr> {
     if let Some(file) = self.files.get(reference_id) {
       return Ok(file.filename.clone());
@@ -423,6 +426,7 @@ impl FileEmitter {
     Ok(())
   }
 
+  #[optimize(size)]
   fn insert_new_file(
     &self,
     file: &mut EmittedAsset,

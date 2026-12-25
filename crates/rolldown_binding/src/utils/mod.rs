@@ -84,6 +84,7 @@ pub fn handle_result<T>(result: anyhow::Result<T>) -> napi::Result<T> {
   })
 }
 
+#[optimize(size)]
 pub async fn handle_warnings(
   warnings: Vec<BuildDiagnostic>,
   options: &NormalizedBundlerOptions,

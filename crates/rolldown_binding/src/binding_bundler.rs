@@ -113,6 +113,7 @@ impl BindingBundler {
   }
 
   #[napi]
+  #[optimize(size)]
   pub fn write<'env>(
     &mut self,
     env: &'env Env,
@@ -166,6 +167,7 @@ impl BindingBundler {
   }
 
   #[napi]
+  #[optimize(size)]
   pub fn scan<'env>(
     &mut self,
     env: &'env Env,

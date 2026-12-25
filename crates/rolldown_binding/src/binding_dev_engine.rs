@@ -39,6 +39,7 @@ pub struct BindingDevEngine {
 #[napi]
 impl BindingDevEngine {
   #[napi(constructor)]
+  #[optimize(size)]
   pub fn new(
     env: Env,
     options: BindingBundlerOptions,
@@ -230,6 +231,7 @@ impl BindingDevEngine {
   /// output. A `Reload` answer means the client must reload; a bad query gets one too. Failures,
   /// such as a lazy route that does not compile, come back as `BindingErrors`.
   #[napi]
+  #[optimize(size)]
   pub fn render_patch<'env>(
     &self,
     env: &'env Env,
@@ -253,6 +255,7 @@ impl BindingDevEngine {
   }
 
   #[napi(ts_return_type = "Promise<void>")]
+  #[optimize(size)]
   pub fn close<'env>(&self, env: &'env Env) -> napi::Result<PromiseRaw<'env, ()>> {
     let inner = Arc::clone(&self.inner);
     // A repeated `DevEngine::close` returns at once. This is also true inside a `closeBundle`

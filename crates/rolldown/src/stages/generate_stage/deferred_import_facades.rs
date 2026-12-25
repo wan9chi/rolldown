@@ -14,6 +14,7 @@ impl GenerateStage<'_> {
   /// select the deferred namespace. A public `then` on that file would intercept the load.
   /// Re-export just the service bindings through one ordinary ESM chunk with safe names.
   /// See internal-docs/import-defer/implementation.md.
+  #[optimize(size)]
   pub(super) fn add_deferred_import_facades(&self, graph: &mut ChunkGraph, order: &OrderWrapState) {
     if graph.chunk_table.len() < 2 || !matches!(self.options.format, OutputFormat::Esm) {
       return;

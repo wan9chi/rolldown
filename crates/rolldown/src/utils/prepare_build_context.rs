@@ -252,6 +252,7 @@ fn inline_common_chunks_max_size_is_valid(max_size: f64) -> bool {
 }
 
 #[expect(clippy::too_many_lines)] // This function is long, but it's mostly just mapping values
+#[optimize(size)]
 pub fn prepare_build_context(
   mut raw_options: crate::BundlerOptions,
 ) -> BuildResult<PrepareBuildContext> {

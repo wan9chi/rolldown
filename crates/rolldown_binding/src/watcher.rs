@@ -78,6 +78,7 @@ impl BindingWatcher {
     constructor,
     ts_args_type = "options: BindingBundlerOptions[], listener: (data: BindingWatcherEvent) => void"
   )]
+  #[optimize(size)]
   pub fn new(
     env: Env,
     options: Vec<BindingBundlerOptions>,

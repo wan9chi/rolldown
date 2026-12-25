@@ -32,6 +32,7 @@ impl Plugin for EsmExternalRequirePlugin {
     }
   }
 
+  #[optimize(size)]
   async fn build_start(
     &self,
     ctx: &rolldown_plugin::PluginContext,

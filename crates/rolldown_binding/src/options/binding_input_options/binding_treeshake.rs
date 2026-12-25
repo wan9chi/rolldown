@@ -64,6 +64,7 @@ pub struct BindingModuleSideEffectsRule {
 impl BindingTreeshake {
   /// The close of the owner of the options releases the `moduleSideEffects` function through
   /// `callbacks`.
+  #[optimize(size)]
   pub fn into_treeshake_options(
     self,
     callbacks: &JsCallbackRelease,

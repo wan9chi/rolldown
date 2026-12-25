@@ -54,6 +54,7 @@ impl ReplacePlugin {
     Self::with_options(ReplaceOptions { values, ..Default::default() })
   }
 
+  #[optimize(size)]
   pub fn with_options(options: ReplaceOptions) -> Result<Self> {
     let values = if options.object_guards {
       expand_typeof_replacements(&options.values).into_iter().chain(options.values).collect()

@@ -114,6 +114,7 @@ impl GenerateStage<'_> {
     self.probe_order_state(None, &plan, used_symbol_refs_builder, &reverse_static_imports)
   }
 
+  #[optimize(size)]
   pub(super) fn analyze_execution_order(
     &self,
     chunk_graph: &ChunkGraph,
@@ -999,6 +1000,7 @@ impl GenerateStage<'_> {
     sensitive_order
   }
 
+  #[optimize(size)]
   fn build_order_wrap_plan(
     &self,
     at_risk: FxHashSet<ModuleIdx>,
@@ -1333,6 +1335,7 @@ struct ChunkCycles {
 }
 
 impl ChunkCycles {
+  #[optimize(size)]
   fn from_import_edges(import_edges: &IndexVec<ChunkIdx, FxHashSet<ChunkIdx>>) -> Self {
     let mut graph = DiGraphMap::<ChunkIdx, ()>::new();
     for (importer_idx, importees) in import_edges.iter_enumerated() {

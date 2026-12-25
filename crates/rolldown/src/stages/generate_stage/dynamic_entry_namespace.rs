@@ -122,6 +122,7 @@ impl GenerateStage<'_> {
   ///
   /// The caller extracts the namespace of each returned entry on its own chunk. The chunk stays an
   /// entry chunk, so the order decisions of later steps do not change.
+  #[optimize(size)]
   pub(super) fn find_leaking_dynamic_entry_namespaces(
     &mut self,
     chunk_graph: &ChunkGraph,

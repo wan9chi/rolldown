@@ -226,6 +226,7 @@ impl PluginDriver {
     target = "rolldown_plugin::plugin_driver::output_hooks::total::render_bundle",
     skip_all
   )]
+  #[optimize(size)]
   pub async fn render_bundle(
     &self,
     options: &SharedNormalizedBundlerOptions,

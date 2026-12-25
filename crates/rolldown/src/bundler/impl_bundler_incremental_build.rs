@@ -122,6 +122,7 @@ impl Bundler {
   /// partial scan reads again its paths and both queues of earlier failures, so their factories
   /// go before it. It also fetches again the marked modules that it reaches; only the scan tells
   /// which, so `after_marked_modules_refetch` drops those after it.
+  #[optimize(size)]
   fn forget_rendered_factories(&mut self, scan_mode: &ScanMode<ArcStr>) {
     let ScanMode::Partial(paths) = scan_mode else {
       self.hmr_render_cache.clear();

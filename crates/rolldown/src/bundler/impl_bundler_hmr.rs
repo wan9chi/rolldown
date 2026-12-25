@@ -79,6 +79,7 @@ impl Bundler {
   ///   one that the clients' importers were rendered against, and a new record would replace it.
   ///
   /// See internal-docs/dev-engine/implementation.md §10.
+  #[optimize(size)]
   pub fn record_pending_build_rescans(&mut self) {
     let Some(snapshot) = self.cache.snapshot() else { return };
     for resolved_id in &self.cache.pending_build_rescans {

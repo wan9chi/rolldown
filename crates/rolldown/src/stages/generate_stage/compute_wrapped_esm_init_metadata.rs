@@ -461,6 +461,7 @@ struct InteropNamespaceDemand {
 /// local statements, observed namespace, or recorded downstream export paths may initialize a
 /// consumer-local route; an unused re-export must not eagerly run a lazy CJS carrier kept live by
 /// an unrelated consumer.
+#[optimize(size)]
 fn interop_consumer_local_init_targets(
   module: &NormalModule,
   meta: &LinkingMetadata,
@@ -523,6 +524,7 @@ fn import_record_has_local_binding_consumer(
   )
 }
 
+#[optimize(size)]
 fn collect_consumer_local_path_init_targets(
   ctx: &EsmInitTargetContext<'_>,
   root: ModuleIdx,
